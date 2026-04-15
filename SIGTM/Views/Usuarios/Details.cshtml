@@ -1,0 +1,36 @@
+@model SIGTM.Models.Usuario
+
+@{
+    ViewData["Title"] = "Detalle del usuario";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Detalle del usuario</h1>
+        <p class="text-muted mb-0">Consulta la informacion del usuario seleccionado.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+</div>
+
+<div class="card details-card">
+    <div class="card-body p-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Nombre)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UsuarioLogin)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.UsuarioLogin)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PasswordHash)</dt>
+            <dd class="col-sm-9">********</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Rol)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Rol)</dd>
+        </dl>
+
+        <div class="detail-actions">
+            <a asp-action="Edit" asp-route-id="@Model?.UsuarioID" class="btn btn-primary">Editar</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+        </div>
+    </div>
+</div>

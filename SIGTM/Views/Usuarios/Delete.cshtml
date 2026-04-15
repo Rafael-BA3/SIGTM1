@@ -1,0 +1,41 @@
+@model SIGTM.Models.Usuario
+
+@{
+    ViewData["Title"] = "Eliminar usuario";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Eliminar usuario</h1>
+        <p class="text-muted mb-0">Confirma si deseas eliminar este usuario del sistema.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+</div>
+
+<div class="card details-card border-danger">
+    <div class="card-body p-4">
+        <div class="alert alert-warning" role="alert">
+            Esta accion eliminara el usuario seleccionado.
+        </div>
+
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Nombre)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UsuarioLogin)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.UsuarioLogin)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PasswordHash)</dt>
+            <dd class="col-sm-9">********</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Rol)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Rol)</dd>
+        </dl>
+
+        <form asp-action="Delete" class="form-actions">
+            <input type="hidden" asp-for="UsuarioID" />
+            <input type="submit" value="Eliminar" class="btn btn-danger" />
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+@model IEnumerable<SIGTM.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Usuarios</h1>
+        <p class="text-muted mb-0">Administra los accesos del sistema.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Crear usuario</a>
+</div>
+
+<div class="card table-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                        <th>@Html.DisplayNameFor(model => model.UsuarioLogin)</th>
+                        <th>@Html.DisplayNameFor(model => model.PasswordHash)</th>
+                        <th>@Html.DisplayNameFor(model => model.Rol)</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                            <td>@Html.DisplayFor(modelItem => item.UsuarioLogin)</td>
+                            <td>
+                                @if (string.IsNullOrWhiteSpace(item.PasswordHash))
+                                {
+                                    <span class="text-muted">Sin capturar</span>
+                                }
+                                else
+                                {
+                                    <span>********</span>
+                                }
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.Rol)</td>
+                            <td class="text-end table-actions">
+                                <a asp-action="Edit" asp-route-id="@item.UsuarioID" class="btn btn-sm btn-outline-primary">Editar</a>
+                                <a asp-action="Details" asp-route-id="@item.UsuarioID" class="btn btn-sm btn-outline-info">Detalle</a>
+                                <a asp-action="Delete" asp-route-id="@item.UsuarioID" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

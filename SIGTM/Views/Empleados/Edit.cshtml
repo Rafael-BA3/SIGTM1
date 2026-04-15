@@ -1,0 +1,54 @@
+@model SIGTM.Models.Empleado
+
+@{
+    ViewData["Title"] = "Editar empleado";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Editar empleado</h1>
+        <p class="text-muted mb-0">Actualiza la informacion del empleado seleccionado.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+</div>
+
+<div class="card form-card">
+    <div class="card-body p-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <input type="hidden" asp-for="EmpleadoID" />
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Puesto" class="form-label"></label>
+                    <input asp-for="Puesto" class="form-control" />
+                    <span asp-validation-for="Puesto" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="NumeroCuenta" class="form-label"></label>
+                    <input asp-for="NumeroCuenta" class="form-control" />
+                    <span asp-validation-for="NumeroCuenta" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="FechaIngreso" class="form-label"></label>
+                    <input asp-for="FechaIngreso" class="form-control" />
+                    <span asp-validation-for="FechaIngreso" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <input type="submit" value="Guardar cambios" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
