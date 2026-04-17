@@ -40,6 +40,35 @@ namespace SIGTM.Migrations
                     b.ToTable("Categorias");
                 });
 
+            modelBuilder.Entity("SIGTM.Models.DetalleOrden", b =>
+                {
+                    b.Property<int>("DetalleOrdenID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DetalleOrdenID"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("CostoUnitario")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("OrdenCompraID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductoID")
+                        .HasColumnType("int");
+
+                    b.HasKey("DetalleOrdenID");
+
+                    b.HasIndex("OrdenCompraID");
+
+                    b.HasIndex("ProductoID");
+
+                    b.ToTable("DetallesOrden");
+                });
+
             modelBuilder.Entity("SIGTM.Models.Empleado", b =>
                 {
                     b.Property<int>("EmpleadoID")
@@ -68,6 +97,107 @@ namespace SIGTM.Migrations
                     b.HasKey("EmpleadoID");
 
                     b.ToTable("Empleados");
+                });
+
+            modelBuilder.Entity("SIGTM.Models.Marcaje", b =>
+                {
+                    b.Property<int>("MarcajeID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MarcajeID"));
+
+                    b.Property<int>("EmpleadoID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaHora")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Observacion")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("TipoMarcaje")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("MarcajeID");
+
+                    b.HasIndex("EmpleadoID");
+
+                    b.ToTable("Marcajes");
+                });
+
+            modelBuilder.Entity("SIGTM.Models.MovimientoInventario", b =>
+                {
+                    b.Property<int>("MovimientoInventarioID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MovimientoInventarioID"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EmpleadoID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaMovimiento")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Observacion")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("ProductoID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TipoMovimiento")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("MovimientoInventarioID");
+
+                    b.HasIndex("EmpleadoID");
+
+                    b.HasIndex("ProductoID");
+
+                    b.ToTable("MovimientosInventario");
+                });
+
+            modelBuilder.Entity("SIGTM.Models.OrdenCompra", b =>
+                {
+                    b.Property<int>("OrdenCompraID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrdenCompraID"));
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime>("FechaOrden")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("ProveedorID")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("OrdenCompraID");
+
+                    b.HasIndex("ProveedorID");
+
+                    b.ToTable("OrdenesCompra");
                 });
 
             modelBuilder.Entity("SIGTM.Models.Producto", b =>
@@ -138,6 +268,40 @@ namespace SIGTM.Migrations
                     b.ToTable("Proveedores");
                 });
 
+            modelBuilder.Entity("SIGTM.Models.Reclamo", b =>
+                {
+                    b.Property<int>("ReclamoID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReclamoID"));
+
+                    b.Property<int>("EmpleadoID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaReclamo")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Motivo")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Observacion")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("RutaAdjunto")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("ReclamoID");
+
+                    b.HasIndex("EmpleadoID");
+
+                    b.ToTable("Reclamos");
+                });
+
             modelBuilder.Entity("SIGTM.Models.Usuario", b =>
                 {
                     b.Property<int>("UsuarioID")
@@ -171,6 +335,66 @@ namespace SIGTM.Migrations
                     b.ToTable("Usuarios");
                 });
 
+            modelBuilder.Entity("SIGTM.Models.DetalleOrden", b =>
+                {
+                    b.HasOne("SIGTM.Models.OrdenCompra", "OrdenCompra")
+                        .WithMany("DetallesOrden")
+                        .HasForeignKey("OrdenCompraID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SIGTM.Models.Producto", "Producto")
+                        .WithMany()
+                        .HasForeignKey("ProductoID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("OrdenCompra");
+
+                    b.Navigation("Producto");
+                });
+
+            modelBuilder.Entity("SIGTM.Models.Marcaje", b =>
+                {
+                    b.HasOne("SIGTM.Models.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("EmpleadoID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Empleado");
+                });
+
+            modelBuilder.Entity("SIGTM.Models.MovimientoInventario", b =>
+                {
+                    b.HasOne("SIGTM.Models.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("EmpleadoID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SIGTM.Models.Producto", "Producto")
+                        .WithMany()
+                        .HasForeignKey("ProductoID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Empleado");
+
+                    b.Navigation("Producto");
+                });
+
+            modelBuilder.Entity("SIGTM.Models.OrdenCompra", b =>
+                {
+                    b.HasOne("SIGTM.Models.Proveedor", "Proveedor")
+                        .WithMany()
+                        .HasForeignKey("ProveedorID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Proveedor");
+                });
+
             modelBuilder.Entity("SIGTM.Models.Producto", b =>
                 {
                     b.HasOne("SIGTM.Models.Categoria", "Categoria")
@@ -188,6 +412,22 @@ namespace SIGTM.Migrations
                     b.Navigation("Categoria");
 
                     b.Navigation("Proveedor");
+                });
+
+            modelBuilder.Entity("SIGTM.Models.Reclamo", b =>
+                {
+                    b.HasOne("SIGTM.Models.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("EmpleadoID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Empleado");
+                });
+
+            modelBuilder.Entity("SIGTM.Models.OrdenCompra", b =>
+                {
+                    b.Navigation("DetallesOrden");
                 });
 #pragma warning restore 612, 618
         }
